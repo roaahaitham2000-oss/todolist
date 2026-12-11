@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدولي الجميل</title>
+<style>
+:root{--ink:#25324a;--muted:#77819a;--purple:#7566d8;--pink:#f3a8c6;--mint:#bce9d9;--line:#ececf5;--bg:#f8f6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#f8f5ff,#fff7fa 55%,#f1fbf8);color:var(--ink);min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 45px}
+header{text-align:center;padding:12px 10px 20px}
+.logo{width:64px;height:64px;margin:0 auto 10px;border-radius:22px;background:linear-gradient(135deg,var(--purple),#a99bf4);display:grid;place-items:center;color:white;font-size:30px;box-shadow:0 10px 24px #7566d833}
+h1{font-size:clamp(26px,5vw,36px);margin:0 0 7px}
+.subtitle{color:var(--muted);margin:0}
+.panel{background:#ffffffed;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 8px 28px #30345a0a}
+h2{font-size:20px;margin:0 0 8px}
+.intro{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 18px}
+label{display:block;font-size:13px;color:#626d86;margin:12px 0 7px}
+input,select{width:100%;border:1px solid #e4e3ef;border-radius:12px;padding:12px 13px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7566d81c}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 15px;transition:.18s}
+button:active{transform:scale(.98)}
+.primary{background:var(--purple);color:#fff;font-weight:bold}
+.primary:hover{background:#6253c5}
+.secondary{background:#f1effa;color:#6258a8}
+.danger{background:#fff0f4;color:#b65f7c;font-size:12px}
+.full{width:100%;margin-top:17px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stepdots{display:flex;justify-content:center;gap:8px;margin:0 0 17px}
+.dot{width:9px;height:9px;border-radius:50%;background:#dedbed}
+.dot.active{background:var(--purple);width:24px;border-radius:10px}
+.hidden{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.settings{background:#f0edff;color:#6558bd;font-size:13px;white-space:nowrap}
+.date-pill{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:30px;background:#fff;border:1px solid var(--line);color:#6d63b8;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px 7px;text-align:center}
+.stat .big{font-size:23px;font-weight:bold;color:#7566d8}
+.stat small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.progress{height:10px;background:#efeff7;border-radius:20px;overflow:hidden;margin:12px 0 18px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#8b7be8,#70cdb0);border-radius:20px;transition:width .25s}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.list-head h2{font-size:18px;margin:0}
+.progress-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tasks{display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:11px;padding:13px 12px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.task.done{background:#f4fbf8;border-color:#d8f0e6}
+.check{width:27px;height:27px;flex:0 0 27px;border:2px solid #c9c8dc;border-radius:8px;display:grid;place-items:center;background:white;color:white;padding:0;font-size:17px}
+.done .check{background:#65b99b;border-color:#65b99b}
+.task-name{flex:1;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.done .task-name{text-decoration:line-through;color:#89958f}
+.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#f2efff;color:#7566c8;white-space:nowrap}
+.empty{text-align:center;padding:28px 12px;color:var(--muted);border:1px dashed #dcdbea;border-radius:16px;font-size:14px;line-height:1.9}
+.reward{margin-top:16px;background:linear-gradient(120deg,#fff8e6,#fff1f7);border:1px solid #f5e6c7;border-radius:18px;padding:15px}
+.reward h3{margin:0 0 7px;font-size:16px}
+.reward p{margin:0;color:#81745f;font-size:12px;line-height:1.8}
+.reward-track{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.reward-star{background:white;border:1px solid #f0dfb6;border-radius:10px;padding:7px 10px;font-size:13px;color:#a88735}
+.reward-star.earned{background:#fff0b8;border-color:#eacb67}
+.reward-message{color:#8a6a19!important;font-weight:bold;margin-top:10px!important}
+.note{font-size:12px;color:var(--muted);line-height:1.8}
+.modal-backdrop{position:fixed;inset:0;background:#20243c88;display:grid;place-items:center;padding:18px;z-index:10}
+.modal{width:min(100%,420px);max-height:90vh;overflow:auto;background:white;border-radius:22px;padding:22px;box-shadow:0 20px 60px #0003}
+.modal h2{margin:0 0 8px;font-size:20px}
+.modal p{color:var(--muted);font-size:13px;line-height:1.7}
+.modal-actions{display:flex;gap:9px;margin-top:15px}
+.modal-actions button{flex:1}
+.error{color:#c34e6d!important;min-height:18px}
+.form-actions{display:flex;gap:9px;margin-top:14px}
+.form-actions button{flex:1}
+.footer{text-align:center;color:#9299aa;font-size:12px;margin-top:20px}
+.profile-card{background:#faf9ff;border:1px solid var(--line);border-radius:15px;padding:13px;margin:12px 0}
+.profile-card p{font-size:13px;margin:7px 0;color:#5f6880}
+@media(max-width:560px){.wrap{padding:12px 11px 35px}.panel{padding:16px}.row2{gap:8px}.stats{gap:7px}.stat{padding:11px 4px}.stat .big{font-size:20px}.tag{font-size:10px}.topbar h2{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">⭐</div>
+  <h1>جدولي الجميل</h1>
+  <p class="subtitle">يومك أحلى بالإنجازات الصغيرة! 💜</p>
+  <div class="date-pill" id="today"></div>
+</header>
+
+<!-- Step 1: account and child information -->
+<section class="panel" id="setupAccount">
+  <div class="stepdots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+  <h2>🌸 نبدأ بإنشاء الحساب</h2>
+  <p class="intro">اكتبي بيانات الأم والطفل عشان نجهّز الجدول اليومي.</p>
+  <form id="accountForm">
+    <label for="parentName">اسم الأم</label>
+    <input id="parentName" maxlength="50" placeholder="اسم الأم" required>
+    <label for="email">البريد الإلكتروني للأم</label>
+    <input id="email" type="email" maxlength="100" placeholder="example@email.com" required>
+    <label for="childName">اسم الطفل</label>
+    <input id="childName" maxlength="40" placeholder="اسم الطفل أو الطفلة" required>
+    <div class="row2">
+      <div><label for="age">عمر الطفل</label><input id="age" type="number" min="3" max="18" placeholder="مثلاً 11" required></div>
+      <div><label for="grade">العام الدراسي / الصف</label>
+        <select id="grade" required>
+          <option value="">اختاري الصف</option>
+          <option>KG 1</option><option>KG 2</option><option>الصف الأول</option><option>الصف الثاني</option><option>الصف الثالث</option><option>الصف الرابع</option><option>الصف الخامس</option><option>الصف السادس</option><option>الصف الأول الإعدادي</option><option>الصف الثاني الإعدادي</option><option>الصف الثالث الإعدادي</option><option>الصف الأول الثانوي</option><option>الصف الثاني الثانوي</option><option>الصف الثالث الثانوي</option><option>أخرى</option>
+        </select>
+      </div>
+    </div>
+    <button class="primary full" type="submit">التالي: اختيار كلمة المرور ←</button>
+  </form>
+</section>
+
+<!-- Step 2: parent password -->
+<section class="panel hidden" id="setupPassword">
+  <div class="stepdots"><span class="dot active"></span><span class="dot active"></span><span class="dot"></span></div>
+  <h2>🔐 اختاري كلمة مرور للأم</h2>
+  <p class="intro">كلمة المرور دي هتفتح صفحة الأم والإعدادات. صفحة الطفل هتفضل متاحة من غير كلمة مرور.</p>
+  <form id="passwordForm">
+    <label for="newPassword">كلمة المرور</label>
+    <input id="newPassword" type="password" minlength="4" maxlength="40" placeholder="4 أحرف أو أرقام على الأقل" required>
+    <label for="confirmPassword">تأكيد كلمة المرور</label>
+    <input id="confirmPassword" type="password" minlength="4" maxlength="40" placeholder="اكتبي كلمة المرور مرة أخرى" required>
+    <p id="passwordError" class="error"></p>
+    <div class="form-actions">
+      <button class="secondary" type="button" id="backToAccount">رجوع</button>
+      <button class="primary" type="submit">إنشاء الحساب</button>
+    </div>
+  </form>
+</section>
+
+<!-- Child home -->
+<section id="appHome" class="hidden">
+  <div class="topbar">
+    <h2>👧 صفحة الطفل</h2>
+    <button class="settings" id="openSettings">⚙️ الإعدادات</button>
+  </div>
+  <section class="panel">
+    <h2 id="childHeading">🎯 مهام اليوم</h2>
+    <p class="intro" id="welcome"></p>
+    <div class="stats">
+      <div class="stat"><div class="big" id="starCount">⭐ 0</div><small>نقاطي اليوم</small></div>
+      <div class="stat"><div class="big" id="doneCount">0</div><small>مهام أنجزتها</small></div>
+      <div class="stat"><div class="big" id="percentCount">0%</div><small>نسبة الإنجاز</small></div>
+    </div>
+    <div class="list-head"><h2>قائمة مهامي</h2><span class="progress-text" id="progressText">0 من 0</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="tasks" id="taskList"></div>
+    <div class="reward">
+      <h3>🎁 نقاطي ومكافآتي</h3>
+      <p>كل مهمة تنجزها = نقطة واحدة ⭐ اجمع 5 نقاط لتحصل على مكافأة تختارها مع ماما!</p>
+      <div class="reward-track" id="rewardTrack"></div>
+      <p id="rewardMessage" class="reward-message hidden">🎉 برافو! جمعت 5 نقاط. اختَر مكافأتك مع ماما!</p>
+    </div>
+  </section>
+</section>
+
+<!-- Parent area -->
+<section class="panel hidden" id="parentPage" style="margin-top:16px">
+  <div class="topbar"><h2>👩‍👧 صفحة الأم</h2><button class="danger" id="lockParent">🔒 إغلاق صفحة الأم</button></div>
+  <h2 style="font-size:17px">إضافة مهام الطفل</h2>
+  <form id="taskForm">
+    <label for="taskInput">المهمة المطلوبة</label>
+    <input id="taskInput" maxlength="80" placeholder="مثلاً: أذاكر واجباتي" required>
+    <label for="category">نوع المهمة</label>
+    <select id="category"><option>الدراسة</option><option>الصلاة والعبادة</option><option>الترتيب والنظافة</option><option>الصحة</option><option>مساعدة الأسرة</option><option>أخرى</option></select>
+    <button class="primary full" type="submit">＋ إضافة المهمة للطفل</button>
+  </form>
+  <hr style="border:0;border-top:1px solid #ececf5;margin:20px 0">
+  <h3 style="font-size:16px">إدارة المهام</h3>
+  <div id="parentTaskList" class="tasks"></div>
+</section>
+<div class="footer">أنت بطل! استمر وحاول كل يوم 🌈</div>
+</div>
+
+<!-- Settings modal -->
+<div class="modal-backdrop hidden" id="settingsModal">
+  <div class="modal">
+    <div class="topbar"><h2>⚙️ إعدادات الحساب</h2><button class="secondary" id="closeSettings">إغلاق</button></div>
+    <div class="profile-card" id="profileDetails"></div>
+    <button class="primary full" id="enterParent">🔐 دخول صفحة الأم وإدارة المهام</button>
+    <button class="secondary full" id="editProfile">تعديل بيانات الحساب</button>
+    <button class="secondary full" id="changePassword">تغيير كلمة مرور الأم</button>
+    <p class="note">البيانات محفوظة على نفس الجهاز والمتصفح فقط. لا يتم إنشاء حساب إنترنت أو إرسال بريد إلكتروني.</p>
+  </div>
+</div>
+
+<!-- Generic password modal -->
+<div class="modal-backdrop hidden" id="passwordModal">
+  <div class="modal">
+    <h2 id="passwordModalTitle">🔐 كلمة مرور الأم</h2>
+    <p id="passwordModalHint">أدخلي كلمة المرور للمتابعة.</p>
+    <label for="passwordModalInput">كلمة المرور</label>
+    <input id="passwordModalInput" type="password" placeholder="كلمة المرور">
+    <p class="error" id="modalError"></p>
+    <div class="modal-actions"><button class="secondary" id="cancelModal">إلغاء</button><button class="primary" id="confirmModal">تأكيد</button></div>
+  </div>
+</div>
+
+<script>
+const ACCOUNT_KEY='jadwali-account-v1';
+const TASK_KEY='jadwali-tasks-v1';
+const todayKey=new Date().toLocaleDateString('en-CA');
+let account=read(ACCOUNT_KEY,null);
+let tasksData=read(TASK_KEY,{date:todayKey,tasks:[]});
+if(!tasksData||tasksData.date!==todayKey||!Array.isArray(tasksData.tasks))tasksData={date:todayKey,tasks:[]};
+let modalAction='parent';
+function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function saveAccount(){localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account))}
+function saveTasks(){localStorage.setItem(TASK_KEY,JSON.stringify(tasksData))}
+function show(id){document.getElementById(id).classList.remove('hidden')}
+function hide(id){document.getElementById(id).classList.add('hidden')}
+function startApp(){
+  hide('setupAccount');hide('setupPassword');show('appHome');hide('parentPage');
+  render();document.getElementById('today').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+}
+function showAccountForm(){
+  show('setupAccount');hide('setupPassword');hide('appHome');hide('parentPage');
+  if(account){
+    document.getElementById('parentName').value=account.parentName||'';
+    document.getElementById('email').value=account.email||'';
+    document.getElementById('childName').value=account.childName||'';
+    document.getElementById('age').value=account.age||'';
+    document.getElementById('grade').value=account.grade||'';
+  }
+}
+document.getElementById('accountForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  account={...(account||{}),
+    parentName:document.getElementById('parentName').value.trim(),
+    email:document.getElementById('email').value.trim(),
+    childName:document.getElementById('childName').value.trim(),
+    age:document.getElementById('age').value,
+    grade:document.getElementById('grade').value
+  };
+  hide('setupAccount');show('setupPassword');
+});
+document.getElementById('backToAccount').addEventListener('click',()=>{hide('setupPassword');show('setupAccount')});
+document.getElementById('passwordForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const p=document.getElementById('newPassword').value;
+  const c=document.getElementById('confirmPassword').value;
+  if(p.length<4){document.getElementById('passwordError').textContent='كلمة المرور لازم تكون 4 أحرف أو أرقام على الأقل.';return}
+  if(p!==c){document.getElementById('passwordError').textContent='كلمتا المرور غير متطابقتين.';return}
+  account.password=p;saveAccount();startApp();
+});
+function render(){
+  const done=tasksData.tasks.filter(t=>t.done).length,total=tasksData.tasks.length,percent=total?Math.round(done/total*100):0;
+  document.getElementById('childHeading').textContent=`🎯 مهام ${account.childName} اليوم`;
+  document.getElementById('welcome').textContent=`أهلاً يا ${account.childName}! يوم جميل مليان إنجازات 💜`;
+  document.getElementById('starCount').textContent='⭐ '+done;
+  document.getElementById('doneCount').textContent=done;
+  document.getElementById('percentCount').textContent=percent+'%';
+  document.getElementById('progressText').textContent=`${done} من ${total}`;
+  document.getElementById('progressBar').style.width=percent+'%';
+  const list=document.getElementById('taskList');list.innerHTML='';
+  if(!total)list.innerHTML='<div class="empty">🌷<br>مفيش مهام لليوم لسه.<br>استنى ماما تضيف مهامك!</div>';
+  tasksData.tasks.forEach(task=>{
+    const row=document.createElement('div');row.className='task'+(task.done?' done':'');
+    const check=document.createElement('button');check.className='check';check.type='button';check.textContent=task.done?'✓':'';
+    check.addEventListener('click',()=>{task.done=!task.done;saveTasks();render()});
+    const name=document.createElement('div');name.className='task-name';name.textContent=task.name;
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=task.category;
+    row.append(check,name,tag);list.appendChild(row);
+  });
+  const track=document.getElementById('rewardTrack');track.innerHTML='';
+  for(let i=1;i<=5;i++){const s=document.createElement('span');s.className='reward-star'+(done>=i?' earned':'');s.textContent=(done>=i?'⭐ ':'☆ ')+i;track.appendChild(s)}
+  document.getElementById('rewardMessage').classList.toggle('hidden',done<5);
+  if(!document.getElementById('parentPage').classList.contains('hidden'))renderParentTasks();
+}
+function renderParentTasks(){
+  const list=document.getElementById('parentTaskList');list.innerHTML='';
+  if(!tasksData.tasks.length){list.innerHTML='<div class="empty">لم تتم إضافة مهام بعد.</div>';return}
+  tasksData.tasks.forEach(task=>{
+    const row=document.createElement('div');row.className='task';
+    const name=document.createElement('div');name.className='task-name';name.textContent=task.name;
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=task.done?'مكتملة':'بانتظار الإنجاز';
+    const del=document.createElement('button');del.className='danger';del.textContent='حذف';
+    del.addEventListener('click',()=>{if(confirm('حذف المهمة؟')){tasksData.tasks=tasksData.tasks.filter(t=>t.id!==task.id);saveTasks();render()}});
+    row.append(name,tag,del);list.appendChild(row);
+  });
+}
+function openSettings(){
+  document.getElementById('profileDetails').innerHTML='';
+  const info=[['اسم الأم',account.parentName],['البريد الإلكتروني',account.email],['اسم الطفل',account.childName],['العمر',account.age+' سنة'],['الصف الدراسي',account.grade]];
+  info.forEach(([k,v])=>{const p=document.createElement('p');const b=document.createElement('b');b.textContent=k+': ';p.append(b,document.createTextNode(v||'—'));document.getElementById('profileDetails').appendChild(p)});
+  show('settingsModal');
+}
+function askPassword(action){
+  modalAction=action;
+  document.getElementById('passwordModalTitle').textContent=action==='change'?'🔑 تغيير كلمة المرور':'🔐 دخول صفحة الأم';
+  document.getElementById('passwordModalHint').textContent=action==='change'?'أدخلي كلمة المرور الحالية أولاً.':'أدخلي كلمة مرور الأم لفتح إدارة المهام.';
+  document.getElementById('passwordModalInput').value='';document.getElementById('modalError').textContent='';show('passwordModal');
+}
+document.getElementById('openSettings').addEventListener('click',openSettings);
+document.getElementById('closeSettings').addEventListener('click',()=>hide('settingsModal'));
+document.getElementById('enterParent').addEventListener('click',()=>{hide('settingsModal');askPassword('parent')});
+document.getElementById('changePassword').addEventListener('click',()=>{hide('settingsModal');askPassword('change')});
+document.getElementById('cancelModal').addEventListener('click',()=>hide('passwordModal'));
+document.getElementById('confirmModal').addEventListener('click',()=>{
+  const val=document.getElementById('passwordModalInput').value;
+  if(val!==account.password){document.getElementById('modalError').textContent='كلمة المرور غير صحيحة.';return}
+  hide('passwordModal');
+  if(modalAction==='parent'){show('parentPage');renderParentTasks();document.getElementById('parentPage').scrollIntoView({behavior:'smooth'})}
+  else{
+    const next=prompt('اكتبي كلمة المرور الجديدة (4 أحرف أو أرقام على الأقل):');
+    if(next===null)return;
+    if(next.length<4){alert('كلمة المرور قصيرة. لم يتم تغييرها.');return}
+    account.password=next;saveAccount();alert('تم تغيير كلمة المرور.');
+  }
+});
+document.getElementById('taskForm').addEventListener('submit',e=>{
+  e.preventDefault();const input=document.getElementById('taskInput'),name=input.value.trim();if(!name)return;
+  tasksData.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),name,category:document.getElementById('category').value,done:false});
+  saveTasks();input.value='';render();
+});
+document.getElementById('lockParent').addEventListener('click',()=>{hide('parentPage');window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('editProfile').addEventListener('click',()=>{hide('settingsModal');showAccountForm()});
+document.getElementById('today').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+if(account&&account.password)startApp();else showAccountForm();
+</script>
+</body>
+</html>
